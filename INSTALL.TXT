@@ -1,0 +1,100 @@
+DIALVAL  Account Validator for The Major BBS v10       Install Guide  v1.0
+==========================================================================
+
+New callers confirm an email address or a cell phone number with a code
+before their account can be used.
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10).  Nothing else is installed:
+  no runtimes and no registry entries.
+- For email codes: a mail account that lets programs send, such as Gmail,
+  or internet mail working on the BBS itself.
+- For text message codes: a Twilio account with a Verify service.  Twilio
+  charges for every text; see twilio.com for prices.
+One of the two is enough.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALVAL-v1.0-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.
+4. Start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Upgrading?  Copy C:\BBSV10\DIALVAL.MSG to C:\BBSV10\DIALVAL\OLD.MSG,
+   delete C:\BBSV10\DIALVAL.MCV, and keep your own DIALVAL\DIALBLK.TXT.
+3. Unzip DIALVAL-v1.0.zip into C:\BBSV10, keeping the folders.
+4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
+     DIALVAL\DIALMRG DIALVAL\OLD.MSG DIALVAL.MSG DIALVAL.MSG
+5. Start the BBS.
+
+ADD IT TO THE MENU TREE (required)
+In the Menu Tree editor add a module page for "DIALVAL Account Validator",
+for example in your Account menu.  The BBS only loads the module, and so
+only checks new accounts, while a menu page uses it.  If the module is
+missing from the offline editor's pick list, add the page with Menu
+Magician while the BBS is running.
+
+CHECK IT LOADED
+Restart the BBS and look in the Audit Trail for VALIDATE MODULE LOADED.
+
+SET IT UP
+Open the new page as Sysop.  Until email or text messages are set up,
+nobody is asked anything.
+Email with Gmail:
+1. In the Google Account turn on 2-Step Verification, then make an App
+   Password (search for "app passwords" in the account's settings).
+2. Press S, set Exit to NEXT for page 2, and fill in:
+     Send emails through  SMTP
+     Server smtp.gmail.com   Port 465   Encryption SSL
+     User name and From   your whole Gmail address
+     Password             the App Password (not your Google password)
+3. Save, press T, and type your own address.  You will see exactly what
+   the mail server answered.
+Text messages with Twilio:
+1. In the Twilio console make a service under Verify, Services.  Its name
+   is shown in the texts, so use the name of your BBS.
+2. Press S, go to page 3, and fill in the Account SID, Auth Token and
+   Service SID.  Set "Send texts through" to TWILIO.
+3. Save, press T, and type your own cell phone number.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALVAL.DLL   the module
+    DIALVAL.MDF   module definition
+    DIALVAL.MSG   options and text (the BBS builds DIALVAL.MCV from it)
+In C:\BBSV10\DIALVAL (everything else):
+    DIALVAL.TXT   this guide          DIALVAL.RLN  release notes
+    DIALBLK.TXT   throwaway email services that are refused
+    DIALMRG.EXE   keeps your text edits on an upgrade
+    DIALUNIN.EXE  uninstaller (installer version only)
+Created by the module:
+    DIALVAL.DAT   one record per account
+    DIALVALC.DAT  counters for addresses and limits
+    DIALVAL.CFG   settings (passwords encrypted for this computer)
+    DIALVAL.LOG   event log
+
+BACKUP AND MOVING
+Back up the DIALVAL folder with the BBS shut down.  On another computer the
+mail password and Twilio token have to be typed in again.
+
+WHAT IT DOES NOT COVER
+The check runs at terminal logons (telnet and dial-up).  FTP, POP3 and web
+logons do not go through it.  Give validated accounts a key (setting "Key
+when validated") and lock those areas with it.
+
+TESTING
+Every build walks a simulated BBS through every screen, in ANSI and plain
+text, and runs the email and text code against stand-in servers with real
+encryption.  It has not run on a real board or against the real Gmail and
+Twilio services yet.
+
+SOURCES
+MBBS v10 Server Developer's Guide and module SDK; RFC 5321 and 5322
+(email), RFC 4954 (sign-in), RFC 3207 (STARTTLS), RFC 2104 (HMAC); ITU-T
+E.164 (phone numbers); Twilio Verify v2 documentation.
+
+CREDITS
+By Marc (Dialsoft) and Claude (Anthropic AI).
