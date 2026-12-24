@@ -1,4 +1,4 @@
-DIALVAL  Account Validator for The Major BBS v10       Install Guide  v1.0
+DIALVAL  Account Validator for The Major BBS v10       Install Guide  v1.1.2
 ==========================================================================
 
 New callers confirm an email address or a cell phone number with a code
@@ -6,16 +6,19 @@ before their account can be used.
 
 WHAT YOU NEED
 - The Major BBS v10 (default folder C:\BBSV10).  Nothing else is installed:
-  no runtimes and no registry entries.
+  no runtimes.  Setup adds one entry to Windows Settings > Apps, so you
+  can uninstall it there.
 - For email codes: a mail account that lets programs send, such as Gmail,
   or internet mail working on the BBS itself.
 - For text message codes: a Twilio account with a Verify service.  Twilio
   charges for every text; see twilio.com for prices.
 One of the two is enough.
+- The BBS's own TCP/IP with a working name server (GALTCPIP and GALDNS;
+  the name server is set in GALDNS's options).
 
 OPTION A: INSTALLER (easiest)
 1. Shut the BBS down completely.
-2. Double-click DIALVAL-v1.0-Setup.exe.
+2. Double-click DIALVAL-v1.1.2-Setup.exe.
    Windows may say "Windows protected your PC" because the file is new
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.
@@ -25,7 +28,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIALVAL.MSG to C:\BBSV10\DIALVAL\OLD.MSG,
    delete C:\BBSV10\DIALVAL.MCV, and keep your own DIALVAL\DIALBLK.TXT.
-3. Unzip DIALVAL-v1.0.zip into C:\BBSV10, keeping the folders.
+3. Unzip DIALVAL-v1.1.2.zip into C:\BBSV10, keeping the folders.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIALVAL\DIALMRG DIALVAL\OLD.MSG DIALVAL.MSG DIALVAL.MSG
 5. Start the BBS.

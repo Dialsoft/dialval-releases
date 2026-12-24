@@ -7,6 +7,46 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALVAL\DIALVAL.RLN.
 
+## v1.1.2 (2026-12-24) No more Windows threads
+
+> Emails and texts now go out through the BBS's own internet routines
+
+- **No Windows threads any more.** Before, every email or text message ran in
+  a Windows thread of its own. Now DIALVAL uses the BBS's own non-blocking
+  connections (GALTCPIP) and name lookup (GALDNS), as section 32.2 of the v10
+  Developer's Guide asks. Each step does what is ready and returns, so callers
+  are never held up.
+- **Shutting down is immediate**, also while a message is on its way.
+- **Connections are as secure as before.** Windows still does the encryption
+  (TLS 1.2), and a password is still only sent after the server's certificate
+  was checked against its name and the authorities Windows trusts. That check
+  now uses only what is already on the computer, because a download could hold
+  up the BBS.
+- **Email through Gmail fixed.** Gmail asks every program for a certificate of
+  its own, and earlier versions gave up there instead of going on without one
+  ("no TLS here", Windows error 00090320).
+- Clearer answers when a test fails: "no answer in time", "server name not
+  found", "the BBS has no name server set".
+- DIALVAL now needs the BBS modules GALTCPIP and GALDNS (TCP/IP and Domain Name
+  Service). They are part of The Major BBS v10. Servers are looked up through
+  the name server set in the BBS, no longer through Windows.
+- Texts no longer use a proxy server set in Windows.
+- Settings, data and `DIALVAL.MSG` options have not changed.
+
+## v1.1.1 (2026-12-24) New installer
+
+> A new installer and uninstaller, with the Dialsoft logo animation
+
+- Every build now has a revision number of its own, such as 1.1.1. The last
+  number goes up with each build, and the file name, the setup and uninstall
+  windows, Windows Settings, the program and these notes all show it.
+- **New installer.** It checks your folder as you type, finds the version you have, and says what to do next when it is done. Your settings and data are kept, as before.
+- **It notices a running BBS**, waits until you have shut it down, and never replaces files under it. That also holds for a silent installation (`/S`).
+- **New uninstaller.** It lists what goes and what stays. Your data is only deleted when you tick the box and confirm it.
+- **Listed in Windows Settings > Apps**, so you can remove it there too. For this, Setup now writes one registry entry.
+- `DIALINST.LOG` in the DIALVAL folder records what Setup did.
+- The module itself has not changed.
+
 ## v1.0 (2026-12-23) First release
 
 > New callers prove they are real: we send a code by email or text message, and they type it in
