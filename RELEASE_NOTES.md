@@ -7,6 +7,20 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALVAL\DIALVAL.RLN.
 
+## v1.1.1 (2026-12-24) New installer
+
+> A new installer and uninstaller, with the Dialsoft logo animation
+
+- Every build now has a revision number of its own, such as 1.1.1. The last
+  number goes up with each build, and the file name, the setup and uninstall
+  windows, Windows Settings, the program and these notes all show it.
+- **New installer.** It checks your folder as you type, finds the version you have, and says what to do next when it is done. Your settings and data are kept, as before.
+- **It notices a running BBS**, waits until you have shut it down, and never replaces files under it. That also holds for a silent installation (`/S`).
+- **New uninstaller.** It lists what goes and what stays. Your data is only deleted when you tick the box and confirm it.
+- **Listed in Windows Settings > Apps**, so you can remove it there too. For this, Setup now writes one registry entry.
+- `DIALINST.LOG` in the DIALVAL folder records what Setup did.
+- The module itself has not changed.
+
 ## v1.0 (2026-12-23) First release
 
 > New callers prove they are real: we send a code by email or text message, and they type it in
