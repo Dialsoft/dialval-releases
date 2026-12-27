@@ -7,6 +7,24 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALVAL\DIALVAL.RLN.
 
+## v1.1.4 (2026-12-27) Emails and texts go out again
+
+> Emails and texts go out again: 1.1.2 and 1.1.3 waited for an answer that never came
+
+Fixed
+- **1.1.2 and 1.1.3 sent no email on our v10 test board.** Every try, also the
+  Sysop's test (key T), ended with "connecting: no answer in time". The BBS made
+  the connection, but did not tell DIALVAL about it the way the guide
+  describes. DIALVAL now asks in a way that works. Text messages use the same
+  connections and get the same fix.
+- The BBS's "(N)onstop, (Q)uit, or (C)ontinue?" no longer shows up above
+  DIALVAL's windows.
+- Empty lines are back in the windows and in the emails. In "Type Your Code"
+  the address ran into the next sentence.
+
+Nothing else has changed. Your settings, texts you edited and data stay as they
+are.
+
 ## v1.1.3 (2026-12-26) NEXT and BACK no longer lock the settings pages
 
 > Turning from one settings page to the next no longer locks up the line
