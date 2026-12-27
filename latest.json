@@ -1,14 +1,14 @@
 {
   "name": "DIALVAL",
   "description": "New accounts confirm an email address or cell phone number with a code",
-  "version": "1.1.3",
-  "tag": "DIALVAL-v1.1.3",
-  "published": "2026-12-26",
-  "setup": "https://github.com/Dialsoft/dialval-releases/releases/download/DIALVAL-v1.1.3/DIALVAL-v1.1.3-Setup.exe",
-  "setup_size": 382859,
-  "zip": "https://github.com/Dialsoft/dialval-releases/releases/download/DIALVAL-v1.1.3/DIALVAL-v1.1.3.zip",
-  "zip_size": 117123,
-  "release": "https://github.com/Dialsoft/dialval-releases/releases/tag/DIALVAL-v1.1.3",
+  "version": "1.1.4",
+  "tag": "DIALVAL-v1.1.4",
+  "published": "2026-12-27",
+  "setup": "https://github.com/Dialsoft/dialval-releases/releases/download/DIALVAL-v1.1.4/DIALVAL-v1.1.4-Setup.exe",
+  "setup_size": 383496,
+  "zip": "https://github.com/Dialsoft/dialval-releases/releases/download/DIALVAL-v1.1.4/DIALVAL-v1.1.4.zip",
+  "zip_size": 117936,
+  "release": "https://github.com/Dialsoft/dialval-releases/releases/tag/DIALVAL-v1.1.4",
   "notes": "https://raw.githubusercontent.com/Dialsoft/dialval-releases/main/RELEASE_NOTES.md",
   "install": "https://raw.githubusercontent.com/Dialsoft/dialval-releases/main/INSTALL.TXT"
 }
